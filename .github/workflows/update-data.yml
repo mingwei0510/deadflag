@@ -1,0 +1,45 @@
+name: Update data
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: update-data
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [codex, claude]
+        shard: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node scripts/probe.mjs crawl ${{ matrix.tool }} ${{ matrix.shard }}/5 raw
+      - uses: actions/upload-artifact@v7
+        with: { name: "raw-${{ matrix.tool }}-${{ matrix.shard }}", path: raw, if-no-files-found: ignore }
+  build:
+    needs: crawl
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v8
+        with: { path: raw, pattern: "raw-*", merge-multiple: true }
+      - run: mkdir -p raw && node scripts/probe.mjs build codex raw && node scripts/probe.mjs build claude raw
+      - run: node --test
+      - name: Commit new versions
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "data: add new CLI versions"
+          git push

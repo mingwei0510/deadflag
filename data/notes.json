@@ -1,0 +1,29 @@
+{
+  "codex": {
+    "hidden": [
+      "--api-key", "--approval-mode", "--ask-for-approval", "--experimental-json", "--full-auto", "--no-alt-screen",
+      "--not-so-yolo", "--remote-control", "--search", "--yolo"
+    ],
+    "anywhere": ["--full-auto"],
+    "fix": {
+      "--full-auto": "Use `--sandbox workspace-write`.",
+      "exec --full-auto": "Use `--sandbox workspace-write`.",
+      "mcp-server": "Codex now reads the word as a prompt, so nothing reports an error."
+    }
+  },
+  "claude": {
+    "hidden": [
+      "--advisor", "--append-subagent-system-prompt", "--append-subagent-system-prompt-file",
+      "--append-system-prompt-file", "--channels", "--config", "--cwd", "--dangerously-load-development-channels",
+      "--enable-auto-mode", "--exec", "--init", "--init-only", "--maintenance", "--max-budget-usd", "--max-turns",
+      "--mcp-debug", "--metadata", "--permission-prompt-tool", "--permission-prompts", "--plugin-url",
+      "--prompt-suggestions", "--rc", "--remote", "--remote-control", "--replay-user-messages", "--sdk-url",
+      "--system-prompt-file", "--system-prompt-snapshot", "--teammate-mode", "--teleport", "--timeout"
+    ],
+    "anywhere": [],
+    "fix": {
+      "remote-control --sandbox": "Set `sandbox.enabled` in settings instead.",
+      "remote-control --no-sandbox": "Set `sandbox.enabled` in settings instead."
+    }
+  }
+}
