@@ -13,6 +13,7 @@ import { compareVersions } from "../versions.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const WORK = path.join(tmpdir(), "deadflag-probe");
+const NOTES = JSON.parse(await readFile(path.join(ROOT, "data", "notes.json"), "utf8"));
 
 export const TOOLS = {
   codex: { pkg: "@openai/codex", from: "0.1.2505172116" },
@@ -130,7 +131,9 @@ async function hasCommand(tool, version, command) {
   const cli = await open(tool, version);
   const { out } = await cli([...command.split(" "), "--help"]);
   const { usage } = parseHelp(out);
-  if (usage === null && !/unrecognized subcommand|unknown command/.test(out)) throw new Error(`unclear answer about ${tool} ${command} ${version}`);
+  // After `codex sandbox`, a word that is no subcommand is run as a program, and that program answers.
+  const runsAnything = NOTES[tool].trailing.includes(command.split(" ").slice(0, -1).join(" "));
+  if (usage === null && !runsAnything && !/unrecognized subcommand|unknown command|unexpected argument/.test(out)) throw new Error(`unclear answer about ${tool} ${command} ${version}`);
   return usage === command;
 }
 
@@ -219,8 +222,7 @@ async function build(tool, rawDir) {
 
   // 3. Flags accepted but never listed there: try every flag seen anywhere, plus known hidden ones.
   // Claude Code subcommands would run for real, so only its top level is tried.
-  const hidden = JSON.parse(await readFile(path.join(ROOT, "data", "notes.json"), "utf8"))[tool].hidden;
-  const everywhere = new Set([...hidden, ...Object.values(data.commands).flatMap((c) => Object.keys(c.flags))]);
+  const everywhere = new Set([...NOTES[tool].hidden, ...Object.values(data.commands).flatMap((c) => Object.keys(c.flags))]);
   for (const [command, entry] of Object.entries(data.commands)) {
     if (entry.gone || (tool === "claude" && command)) continue;
     entry.probed = true; // every flag was tried here, so a missing one is a rejected one

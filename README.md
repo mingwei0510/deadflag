@@ -23,8 +23,10 @@ It needs Node.js 20 or newer and nothing else. You do not need Codex or Claude C
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: mingwei0510/deadflag@v0.1.0
+- uses: mingwei0510/deadflag@v0
 ```
+
+`v0` moves every day, after new releases are added. A fixed tag such as `v0.1.0` only knows the releases of its own date.
 
 Findings appear as annotations on the pull request, and the job fails when there are any.
 
@@ -40,7 +42,7 @@ deadflag [options] [path ...]
 
 Use `--codex` or `--claude` when you pin a version. deadflag then also reports flags that your version does not have yet.
 
-Exit code 0 means nothing was found, 1 means something was, 2 means wrong usage. To keep a line, put a `deadflag-ignore` comment on it or on the line above. Changelogs, lock files and lines that already say the flag was removed or deprecated are skipped.
+Exit code 0 means nothing was found, 1 means something was, 2 means wrong usage. To keep a call, put a `deadflag-ignore` comment at the end of its line or on a line of its own above the command. Changelogs, release notes, lock files and lines longer than 20,000 characters are skipped, and so are comments that already say the flag was removed or is rejected.
 
 ## What it understands
 
@@ -49,10 +51,12 @@ Exit code 0 means nothing was found, 1 means something was, 2 means wrong usage.
 | Shell command, also inside a string | `codex exec --full-auto "fix it"` |
 | Code in Markdown | `` Run `codex exec --full-auto` `` |
 | List of arguments | `spawn("codex", ["exec", "--full-auto"])` |
-| Builder | `cmd.arg("exec").arg("--full-auto")` |
+| Builder | `Command::new("codex").arg("exec").arg("--full-auto")` |
 | MCP server config | `{"command": "codex", "args": ["mcp-server"]}` |
 | Flag kept in a variable | `AUTO_FLAG="--full-auto"` |
 | Flag in the wrong place | `codex exec resume --sandbox read-only` |
+
+A flag that stands alone, as in `AUTO_FLAG`, is only reported in a file that also mentions `codex`.
 
 ## What it misses
 
@@ -65,12 +69,14 @@ Exit code 0 means nothing was found, 1 means something was, 2 means wrong usage.
 
 `data/codex.json` and `data/claude.json` record from which release to which release each flag works, for every command. [`scripts/probe.mjs`](scripts/probe.mjs) builds them on GitHub Actions. It installs each published release on a clean machine, reads every `--help` page, and asks the program itself about flags that are missing there, because some work without being listed. A scheduled job adds new releases every day.
 
-You can check any entry yourself. This makes no model request:
+You can check a Codex flag yourself. This makes no model request:
 
 ```console
 $ codex exec --full-auto --help
 error: unexpected argument '--full-auto' found
 ```
+
+Claude Code ignores unknown flags when `--help` is present, so that check says nothing there.
 
 ## Tested on projects that broke
 
@@ -86,7 +92,7 @@ error: unexpected argument '--full-auto' found
 | [fotoetienne/gru#939](https://github.com/fotoetienne/gru/issues/939) | yes |
 | [motioneso/moss#2698](https://github.com/motioneso/moss/issues/2698) | no, the command is built across several statements |
 
-It was also run on 1,279 files found through GitHub code search on 2026-12-30, and reported 255 problems in 164 of them. Of 60 findings picked at random, 46 were calls, defaults or documentation that no longer work. The other 14 only mention a dead flag, mostly in tests and in lists of flag names. Mark those with `deadflag-ignore`.
+It was also run on 1,279 files found through GitHub code search on 2026-12-30, and reported 245 problems in 162 of them. Of 60 findings picked at random, 44 were calls, defaults or documentation that no longer work. The other 16 only mention a dead flag, mostly in tests and in lists of flag names. Mark those with `deadflag-ignore`.
 
 ## Related tools
 

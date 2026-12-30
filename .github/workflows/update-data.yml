@@ -3,11 +3,15 @@ on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
+    inputs:
+      raw_run:
+        description: Reuse the crawl of this run id, for example after a failed build
 permissions:
   contents: read
 concurrency: update-data
 jobs:
   crawl:
+    if: ${{ !inputs.raw_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -25,7 +29,11 @@ jobs:
         with: { name: "raw-${{ matrix.tool }}-${{ matrix.shard }}", path: raw, if-no-files-found: ignore }
   build:
     needs: crawl
+    if: ${{ !cancelled() && (needs.crawl.result == 'success' || inputs.raw_run) }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
@@ -33,7 +41,12 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
       - uses: actions/download-artifact@v8
-        with: { path: raw, pattern: "raw-*", merge-multiple: true }
+        with:
+          path: raw
+          pattern: raw-*
+          merge-multiple: true
+          run-id: ${{ inputs.raw_run || github.run_id }}
+          github-token: ${{ github.token }}
       - run: mkdir -p raw && node scripts/probe.mjs build codex raw && node scripts/probe.mjs build claude raw
       - run: node --test
       - uses: actions/upload-artifact@v7
@@ -41,6 +54,7 @@ jobs:
   # The only job that can write. It runs no CLI and installs nothing.
   commit:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
