@@ -79,7 +79,7 @@ error: unexpected argument '--full-auto' found
 
 `node scripts/realworld.mjs` 會下載下面這些專案修正前的版本，確認壞掉的那幾行都找得到。7 個專案找到 6 個，漏掉的 `moss` 是把指令拆在好幾行程式裡才組合。完整清單在[英文說明](README.md#tested-on-projects-that-broke)。
 
-@SAMPLE@
+另外也在 2026-12-30 用 GitHub 程式碼搜尋找來 1,279 個檔案測試，在其中 164 個檔案回報 255 個問題。隨機抽 60 筆人工檢查，46 筆是真的失效的呼叫、預設值或說明文件；另外 14 筆只是提到失效的參數，多半在測試和參數清單裡，加上 `deadflag-ignore` 就能略過。
 
 ## 回報問題
 

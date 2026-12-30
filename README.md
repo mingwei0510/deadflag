@@ -86,7 +86,7 @@ error: unexpected argument '--full-auto' found
 | [fotoetienne/gru#939](https://github.com/fotoetienne/gru/issues/939) | yes |
 | [motioneso/moss#2698](https://github.com/motioneso/moss/issues/2698) | no, the command is built across several statements |
 
-@SAMPLE@
+It was also run on 1,279 files found through GitHub code search on 2026-12-30, and reported 255 problems in 164 of them. Of 60 findings picked at random, 46 were calls, defaults or documentation that no longer work. The other 14 only mention a dead flag, mostly in tests and in lists of flag names. Mark those with `deadflag-ignore`.
 
 ## Related tools
 

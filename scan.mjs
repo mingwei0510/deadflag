@@ -14,8 +14,7 @@ export function loadTools(targets = {}) {
     const target = targets[name] ?? versions.at(-1);
     if (!/^\d+\.\d+\.\d+$/.test(target)) throw new Error(`--${name} needs a version such as ${versions.at(-1)}`);
     if (compareVersions(target, versions[0]) < 0) throw new Error(`--${name} ${target} is older than ${versions[0]}, the first version on record`);
-    const flags = new Set(Object.values(data.commands).flatMap((c) => Object.keys(c.flags)));
-    return { name, flags, target, oldest: versions[0], dates: data.versions, commands: data.commands, ...notes[name] };
+    return { name, target, oldest: versions[0], dates: data.versions, commands: data.commands, ...notes[name] };
   });
 }
 
@@ -83,6 +82,8 @@ function check(tool, words) {
     }
     const issue = problem(tool, tool.commands[next]);
     if (issue) {
+      const after = words[i + 1];
+      if (after && !after.quoted && /^[a-z]+$/.test(after.text) && !(child(next, after.text) in tool.commands)) return found; // "codex cloud and ..."
       report(word, next, "", issue);
       break;
     }
@@ -159,7 +160,12 @@ function* argumentLists(text, tool) {
       if (!key) words.push({ text: strings[n][2], start: strings[n].index + 1, quoted: /\s/.test(strings[n][2]) });
     }
     // A list that only starts with "exec" may belong to another program. Every flag has to be one of ours.
-    if (words.length && (!bare || words.every(({ text }) => !/^--\w/.test(text) || tool.flags.has(text.split("=", 1)[0])))) yield words;
+    const ours = ({ text }) => {
+      const flag = /^--\w[\w-]*/.exec(text)?.[0];
+      const top = tool.commands[""].flags[flag];
+      return !flag || (top && !problem(tool, top)) || Object.keys(tool.commands).some((c) => c.startsWith(strings[i][2]) && flag in tool.commands[c].flags);
+    };
+    if (words.length && (!bare || words.every(ours))) yield words;
   }
 }
 
@@ -189,6 +195,11 @@ function* looseFlags(text, tool, isShell) {
     const quoted = String.raw`(?<!\bSet\([^\n]*|frozenset\([^\n]*)(?<=(["']))${flag}(?=(?:=[\w-]*)?\1)`;
     const bare = String.raw`(?<=^[^#\n]*[\s(=])${flag}(?=[\s)=]|$)`;
     for (const match of text.matchAll(new RegExp(isShell ? `${quoted}|${bare}` : quoted, "gm"))) {
+      // A wrapper script may have an option with the same name. A bare word counts next to the tool or in a list.
+      const [own, previous = ""] = text.slice(0, match.index).split("\n").reverse();
+      const after = text.slice(match.index, match.index + 80);
+      if (/(?:has|includes|contains|count|index|indexOf)\(&?["']$|==\s*["']$/.test(own) || /^[\w-]+["'](?:\s+(?:not )?in\b|\s*[!=]=)/.test(after)) continue; // compared, not passed
+      if (!match[1] && !/\($/.test(own) && !own.includes(tool.name) && !/[\\`]\s*$/.test(previous)) continue;
       yield check(tool, [...command.split(" ").filter(Boolean).map((text) => ({ text })), { text: flag, start: match.index }]);
     }
   }
@@ -218,7 +229,7 @@ function onlyCode(markdown) {
 const COMMENT = /^\s*(?:\/\/|\/?\*|#|<!--)|\s(?:\/\/|#)\s/;
 const REFUSED = /\b(?:reject|refus|error|fail|unsupported|invalid|answers|not (?:accept|support))/i;
 // The author of such a line already knows: "// --full-auto was removed in 0.147".
-const AWARE = /\b(?:remov|deprecat|obsolet|legacy|formerly|replac)|\b(?:no longer|used to|dropped|is gone|errors with)\b|移除|廢棄|弃用|棄用|淘汰|不再|報錯|报错/i;
+const AWARE = /\b(?:remov|deprecat|obsolet|legacy|formerly|replac)|\b(?:no longer|used to|dropped|is gone|errors with)\b|(?:assert_?|does_?)not|not_?(?:in|contains?)\b|\bnot\.to|移除|廢棄|弃用|棄用|淘汰|不再|報錯|报错/i;
 
 /** Every problem in one file, in reading order. */
 export function scanText(text, file, tools) {

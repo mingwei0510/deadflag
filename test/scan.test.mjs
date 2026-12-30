@@ -26,8 +26,6 @@ const claude = {
   commands: { "": { from: "1.0.0", probed: true, flags: { "--print": flag({ short: "-p" }), "--old": flag({ gone: "1.1.0" }) } } },
 };
 
-for (const tool of [codex, claude]) tool.flags = new Set(Object.values(tool.commands).flatMap((c) => Object.keys(c.flags)));
-
 const scan = (text, file = "run.sh", tools = [codex, claude]) =>
   scanText(text, file, tools).map((f) => [`${f.line}:${f.column}`, f.command, f.flag].filter(Boolean).join(" "));
 
@@ -58,6 +56,7 @@ const reported = {
   "after Markdown code that opens and closes on one line": ["```codex```\n\n1. ```sh\n   codex exec --full-auto x\n   ```", "a.md", ["4:15 codex exec --full-auto"]],
   "constant (multicli)": ['const CODEX = { FULL_AUTO: "--full-auto", X: 1 }; // codex', "a.ts", ["1:29 codex exec --full-auto"]],
   "shell variable (humanize)": ['CODEX_AUTO_FLAG="--full-auto"\ncodex exec "$CODEX_AUTO_FLAG"', "run.sh", ["1:18 codex exec --full-auto"]],
+  "shell list": ["# codex\nargs=(--full-auto hi)", "run.sh", ["2:7 codex exec --full-auto"]],
   "wrapper (x-cmd)": ['x-cmd codex -- "$@" --json --full-auto \\\n  "$content"', "_index", ["1:28 codex exec --full-auto"]],
   "flag that belongs to a parent command": ["codex exec resume --last --sandbox read-only", "run.sh", ["1:26 codex exec resume --sandbox"]],
   "short flag that belongs to a parent command": ["codex exec -a never hi", "run.sh", ["1:12 codex exec -a"]],
@@ -89,6 +88,10 @@ const quiet = {
   "comment that says it fails": ["// `codex exec resume --sandbox x` is refused\nx(); // codex exec rejects --full-auto", "a.ts"],
   "set of flag names": ["const CODEX = new Set(['--json', '--full-auto']);", "a.js"],
   "exec of another program": ["run(['exec', '--prompt-file', p, '--quiet']); // codex", "a.js"],
+  "option of a wrapper script": ["# codex wrapper\ncase $1 in\n  --full-auto) auto=1 ;;\nesac\necho '\n  --full-auto  approve all'"],
+  "test that the flag is not used": ['codex(); self.assertNotIn("--full-auto", argv)', "a.py"],
+  "comparison": ['codex(); if (seen.has("--full-auto") || a === "--full-auto") b();', "a.ts"],
+  "sentence that contains a command name": ["- name: Ensure codex mcp-server and plugin are present", "ci.yml"],
   "sentence about the flag": ["codexFlag('x', 'turns off --full-auto'); // --full-auto: codex approves", "a.ts"],
   "comment that quotes the flag": ["/* codex: `--full-auto` turns approvals off */", "a.ts"],
   "shell comment about the flag": ["codex exec hi\n# note: --full-auto means sandboxed"],
