@@ -209,9 +209,11 @@ async function build(tool, rawDir) {
   for (const [command, entry] of Object.entries(data.commands)) {
     if (entry.gone || (tool === "claude" && command)) continue;
     entry.probed = true; // every flag was tried here, so a missing one is a rejected one
-    for (const flag of everywhere) {
-      if (flag in entry.flags || !(await accepts(tool, newest, command, flag))) continue;
-      entry.flags[flag] = { from: entry.from, hidden: true };
+    const missing = [...everywhere].filter((flag) => !(flag in entry.flags));
+    for (let i = 0; i < missing.length; i += 16) {
+      await Promise.all(missing.slice(i, i + 16).map(async (flag) => {
+        if (await accepts(tool, newest, command, flag)) entry.flags[flag] = { from: entry.from, hidden: true };
+      }));
     }
   }
 

@@ -1,0 +1,100 @@
+# deadflag
+
+[繁體中文](README.zh-TW.md)
+
+Dead link checkers find links that stopped working. deadflag finds `codex` and `claude` commands that stopped working.
+
+Codex and Claude Code each ship several releases a week, and some of them drop flags or whole commands. The scripts, CI jobs, MCP configs and wrappers that still use them fail at run time. deadflag reads your repository and lists the calls the current CLI no longer accepts, with the version that dropped them.
+
+```console
+$ npx github:mingwei0510/deadflag
+.mcp.json:5:16
+  `codex mcp-server` was removed in 0.154.0 (2026-09-09). Codex now takes the word as a prompt and fails with `stdin is not a terminal`.
+
+scripts/review.sh:12:12
+  `codex exec` stopped accepting `--full-auto` in 0.147.0 (2026-08-07). Use `--sandbox workspace-write`.
+
+2 problems in 2 files. Checked 214 files against codex 0.180.0 and claude 2.1.358.
+```
+
+It needs Node.js 20 or newer and nothing else. You do not need Codex or Claude Code installed. It makes no network requests and never runs your code.
+
+## In CI
+
+```yaml
+- uses: actions/checkout@v7
+- uses: mingwei0510/deadflag@v0.1.0
+```
+
+Findings appear as annotations on the pull request, and the job fails when there are any.
+
+## Options
+
+```text
+deadflag [options] [path ...]
+
+  --codex <version>    check against this Codex version (default: newest known)
+  --claude <version>   check against this Claude Code version (default: newest known)
+  --json               print the findings as JSON
+```
+
+Use `--codex` or `--claude` when you pin a version. deadflag then also reports flags that your version does not have yet.
+
+Exit code 0 means nothing was found, 1 means something was, 2 means wrong usage. To keep a line, put a `deadflag-ignore` comment on it or on the line above. Changelogs, lock files and lines that already say the flag was removed or deprecated are skipped.
+
+## What it understands
+
+| Written as | Example |
+| --- | --- |
+| Shell command, also inside a string | `codex exec --full-auto "fix it"` |
+| Code in Markdown | `` Run `codex exec --full-auto` `` |
+| List of arguments | `spawn("codex", ["exec", "--full-auto"])` |
+| Builder | `cmd.arg("exec").arg("--full-auto")` |
+| MCP server config | `{"command": "codex", "args": ["mcp-server"]}` |
+| Flag kept in a variable | `AUTO_FLAG="--full-auto"` |
+| Flag in the wrong place | `codex exec resume --sandbox read-only` |
+
+## What it misses
+
+- Commands glued together from strings in different statements.
+- Flags it has never seen in any release, such as typos. They are not reported.
+- Keys and values passed with `-c key=value`.
+- Codex before May 2025 and Claude Code before 2.0.0.
+
+## Where the data comes from
+
+`data/codex.json` and `data/claude.json` record from which release to which release each flag works, for every command. [`scripts/probe.mjs`](scripts/probe.mjs) builds them on GitHub Actions. It installs each published release on a clean machine, reads every `--help` page, and asks the program itself about flags that are missing there, because some work without being listed. A scheduled job adds new releases every day.
+
+You can check any entry yourself. This makes no model request:
+
+```console
+$ codex exec --full-auto --help
+error: unexpected argument '--full-auto' found
+```
+
+## Tested on projects that broke
+
+`node scripts/realworld.mjs` downloads these projects as they were before their fix and checks that the broken lines are found.
+
+| Report | Found |
+| --- | --- |
+| [osanoai/multicli#167](https://github.com/osanoai/multicli/issues/167) | yes |
+| [PolyArch/humanize#237](https://github.com/PolyArch/humanize/issues/237) | yes |
+| [x-cmd/x-cmd#476](https://github.com/x-cmd/x-cmd/issues/476) | yes |
+| [leprachuan/Wee-Orchestrator#513](https://github.com/leprachuan/Wee-Orchestrator/issues/513) | yes |
+| [tonydzi/secondop-panel#10](https://github.com/tonydzi/secondop-panel/issues/10) | yes |
+| [fotoetienne/gru#939](https://github.com/fotoetienne/gru/issues/939) | yes |
+| [motioneso/moss#2698](https://github.com/motioneso/moss/issues/2698) | no, the command is built across several statements |
+
+@SAMPLE@
+
+## Related tools
+
+- [skillrot](https://github.com/mishanefedov/skillrot) checks the commands in agent skills (`SKILL.md` and `.sh`) against any CLI you have installed. deadflag covers two CLIs, reads code and config as well, and needs neither installed.
+- [clidrift](https://github.com/jovial-liu/clidrift) helps CLI authors spot breaking changes in their own releases.
+
+## Contributing
+
+A wrong or missing finding is the most useful report. Please [open an issue](https://github.com/mingwei0510/deadflag/issues/new/choose) with the line and the version you use. To work on the code, run `node --test`. There is nothing to install.
+
+deadflag is not affiliated with OpenAI or Anthropic. MIT license.

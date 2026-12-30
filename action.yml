@@ -1,0 +1,20 @@
+name: deadflag
+description: Find codex and claude commands in your repo that the current CLI no longer accepts
+branding: { icon: flag, color: gray-dark }
+inputs:
+  path:
+    description: File or folder to check
+    default: "."
+  codex:
+    description: Codex version to check against (default is the newest known)
+  claude:
+    description: Claude Code version to check against (default is the newest known)
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TARGET: ${{ inputs.path }}
+        CODEX: ${{ inputs.codex }}
+        CLAUDE: ${{ inputs.claude }}
+      run: node "$GITHUB_ACTION_PATH/cli.mjs" ${CODEX:+--codex "$CODEX"} ${CLAUDE:+--claude "$CLAUDE"} -- "$TARGET"

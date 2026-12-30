@@ -1,0 +1,14 @@
+{
+  "name": "deadflag",
+  "version": "0.1.0",
+  "description": "Find codex and claude commands in your repo that the current CLI no longer accepts.",
+  "keywords": ["codex", "codex-cli", "claude", "claude-code", "cli", "flags", "lint", "deprecated", "ai-agents", "github-action"],
+  "license": "MIT",
+  "author": "mingwei0510",
+  "repository": { "type": "git", "url": "git+https://github.com/mingwei0510/deadflag.git" },
+  "type": "module",
+  "bin": { "deadflag": "cli.mjs" },
+  "files": ["cli.mjs", "scan.mjs", "versions.mjs", "data"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}
