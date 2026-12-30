@@ -6,7 +6,7 @@ const flag = (extra = {}) => ({ from: "1.0.0", ...extra });
 const sandbox = flag({ short: "-s", value: "required" });
 const codex = {
   name: "codex", target: "2.0.0", oldest: "1.0.0", dates: { "1.5.0": "2026-01-02", "1.8.0": "2026-02-03" },
-  anywhere: ["--full-auto"], bare: ["exec"], fix: { "exec --full-auto": "Use `--sandbox workspace-write`." },
+  anywhere: ["--full-auto"], bare: ["exec"], trailing: ["mcp"], fix: { "exec --full-auto": "Use `--sandbox workspace-write`." },
   commands: {
     "": {
       from: "1.0.0", probed: true, aliases: { e: "exec" },
@@ -22,7 +22,7 @@ const codex = {
   },
 };
 const claude = {
-  name: "claude", target: "2.0.0", oldest: "1.0.0", dates: {}, anywhere: [], bare: [], fix: {},
+  name: "claude", target: "2.0.0", oldest: "1.0.0", dates: {}, anywhere: [], bare: [], trailing: [], fix: {},
   commands: { "": { from: "1.0.0", probed: true, flags: { "--print": flag({ short: "-p" }), "--old": flag({ gone: "1.1.0" }) } } },
 };
 
@@ -44,6 +44,15 @@ const reported = {
   "quoted command name": ["codex '-s' 'read-only' 'exec' '--full-auto' hi", "run.sh", ["1:32 codex exec --full-auto"]],
   "after a prompt of several lines in a workflow": ["run: |\n  codex exec \"a\n  b\" --full-auto", "ci.yml", ["3:6 codex exec --full-auto"]],
   "flag glued to a template": ["`codex exec --full-auto${model ? x : y} -`", "a.js", ["1:13 codex exec --full-auto"]],
+  "single-quoted command that ends in the flag": ["execSync('codex exec --full-auto')", "a.js", ["1:22 codex exec --full-auto"]],
+  "single-quoted command in a script": ["alias cx='codex mcp-server'", "run.sh", ["1:17 codex mcp-server"]],
+  "folder called legacy": ["cd legacy && codex exec --full-auto - < remove-dead-code.md", "run.sh", ["1:25 codex exec --full-auto"]],
+  "prompt of several lines that says remove": ['codex exec --full-auto "remove the\nold code"', "run.sh", ["1:12 codex exec --full-auto"]],
+  "after a runner": ["FOO=1 sudo timeout 60 npx -y codex exec --full-auto x", "run.sh", ["1:41 codex exec --full-auto"]],
+  "after two dashes": ["claude mcp add codex -- codex mcp-server", "run.sh", ["1:31 codex mcp-server"]],
+  "unusual spaces": ["codex exec\u3000hi\u00a0--full-auto", "run.sh", ["1:15 codex exec --full-auto"]],
+  "CRLF and tabs": ["x\r\n\tcodex exec --full-auto\r\n", "run.sh", ["2:13 codex exec --full-auto"]],
+  "line after an ignored one": ["codex exec --full-auto a # deadflag-ignore\ncodex exec --full-auto b", "run.sh", ["2:12 codex exec --full-auto"]],
   "alias": ["codex e --full-auto hi", "run.sh", ["1:9 codex exec --full-auto"]],
   "JSON list (secondop-panel)": ['{"cmd": ["codex", "exec", "--json", "--full-auto=false", "-"]}', "p.json", ["1:38 codex exec --full-auto"]],
   "JSON server config": ['{"command": "codex",\n "args": ["mcp-server"]}', ".mcp.json", ["2:12 codex mcp-server"]],
@@ -92,6 +101,9 @@ const quiet = {
   "test that the flag is not used": ['codex(); self.assertNotIn("--full-auto", argv)', "a.py"],
   "comparison": ['codex(); if (seen.has("--full-auto") || a === "--full-auto") b();', "a.ts"],
   "sentence that contains a command name": ["- name: Ensure codex mcp-server and plugin are present", "ci.yml"],
+  "name as an argument": ["npm install -g @openai/codex --quiet\ndocker run --name codex -s x\ndocker run --name=codex -q\nkubectl logs codex -q"],
+  "command that runs another command": ["codex mcp tool -q --full-auto"],
+  "ignore comment above a command of several lines": ["# deadflag-ignore\ncodex exec \\\n  --full-auto x"],
   "sentence about the flag": ["codexFlag('x', 'turns off --full-auto'); // --full-auto: codex approves", "a.ts"],
   "comment that quotes the flag": ["/* codex: `--full-auto` turns approvals off */", "a.ts"],
   "shell comment about the flag": ["codex exec hi\n# note: --full-auto means sandboxed"],
@@ -112,4 +124,13 @@ test("messages name the version, the date and the replacement", () => {
   assert.equal(gone.message, "`codex exec` stopped accepting `--full-auto` in 1.5.0 (2026-01-02). Use `--sandbox workspace-write`.");
   const [moved] = scanText("codex exec resume --sandbox x", "a.sh", [codex]);
   assert.equal(moved.message, "`codex exec resume` does not accept `--sandbox`. Put it before `resume`.");
+});
+
+test("long and hostile files finish quickly", () => {
+  const started = Date.now();
+  scan('x("codex exec hi");'.repeat(60_000), "a.js");
+  scan("codex exec --full-auto hi\n".repeat(20_000), "a.sh");
+  scan(`["codex",${'"--full-auto",\n'.repeat(60_000)}]`, "a.json");
+  scan(Array.from({ length: 1500 }, (_, i) => "`".repeat(i % 900)).join(" codex\n"), "a.md");
+  assert.ok(Date.now() - started < 15_000, `${Date.now() - started} ms`);
 });

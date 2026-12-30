@@ -45,19 +45,19 @@ export function parseHelp(text) {
       if (name !== "help") subs[name] = aliases;
     }
   }
-  const usage = /Usage:\s+(?:codex|claude)((?: [a-z][\w-]*)*)/.exec(text);
+  const usage = /Usage:\s+(?:codex|claude)[\w.-]*((?: [a-z][\w-]*)*)/.exec(text);
   return { flags, subs, usage: usage ? usage[1].trim() : null };
 }
 
 const installs = new Map();
 
-/** Installs one version into its own folder and returns a runner. Keeps two versions on disk. */
+/** Installs one version into its own folder and returns a runner. Keeps twelve versions on disk. */
 async function open(tool, version) {
   const key = `${tool}@${version}`;
   if (!installs.has(key)) {
     const dir = path.join(WORK, key);
     installs.set(key, install(tool, version, dir));
-    for (const old of [...installs.keys()].slice(0, -2)) {
+    for (const old of [...installs.keys()].slice(0, -12)) {
       installs.delete(old);
       await rm(path.join(WORK, old), { recursive: true, force: true });
     }
@@ -69,7 +69,9 @@ async function install(tool, version, dir) {
   await mkdir(path.join(dir, "home"), { recursive: true });
   await writeFile(path.join(dir, "package.json"), "{}");
   const npm = ["install", "--no-save", "--no-audit", "--no-fund", "--silent", `${TOOLS[tool].pkg}@${version}`];
-  const done = await run("npm", npm, { cwd: dir, timeout: 300_000 });
+  // Only what npm needs. The job's own variables stay out of reach of install scripts.
+  const npmEnv = { PATH: process.env.PATH, HOME: path.join(dir, "home") };
+  const done = await run("npm", npm, { cwd: dir, env: npmEnv, timeout: 300_000 });
   if (done.code !== 0) throw new Error(`npm install failed for ${tool} ${version}: ${done.out.slice(0, 300)}`);
   const home = path.join(dir, "home");
   const env = {
@@ -77,16 +79,22 @@ async function install(tool, version, dir) {
     NO_COLOR: "1", DISABLE_AUTOUPDATER: "1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
   };
   const bin = path.join(dir, "node_modules", ".bin", tool);
-  const cli = (args) => run(bin, args, { cwd: home, env, timeout: 30_000 });
+  const once = (args) => run(bin, args, { cwd: home, env, timeout: 30_000 });
+  const cli = (args) => once(args).catch(() => once(args)); // one retry for a slow machine
   const check = await cli(["--version"]);
   if (!check.out.includes(version)) throw new Error(`${tool} ${version} does not start: ${check.out.slice(0, 300)}`);
   return cli;
 }
 
+/** Rejects when the program did not answer. A timeout must never be read as "the flag is gone". */
 function run(file, args, options) {
-  return new Promise((resolve) => {
-    const child = execFile(file, args, { ...options, maxBuffer: 1 << 24 }, (error, stdout, stderr) =>
-      resolve({ code: error ? (error.code ?? 1) : 0, out: stdout + stderr }));
+  return new Promise((resolve, reject) => {
+    const child = execFile(file, args, { ...options, maxBuffer: 1 << 24 }, (error, stdout, stderr) => {
+      const out = stdout + stderr;
+      const answered = !error || (typeof error.code === "number" && !error.killed && out.trim());
+      if (answered) resolve({ code: error ? error.code : 0, out });
+      else reject(new Error(`no answer from ${path.basename(file)} ${args.join(" ")}: ${error.signal ?? error.code}`));
+    });
     child.stdin.end();
   });
 }
@@ -120,7 +128,10 @@ async function accepts(tool, version, command, flag) {
 
 async function hasCommand(tool, version, command) {
   const cli = await open(tool, version);
-  return parseHelp((await cli([...command.split(" "), "--help"])).out).usage === command;
+  const { out } = await cli([...command.split(" "), "--help"]);
+  const { usage } = parseHelp(out);
+  if (usage === null && !/unrecognized subcommand|unknown command/.test(out)) throw new Error(`unclear answer about ${tool} ${command} ${version}`);
+  return usage === command;
 }
 
 async function publishedVersions(tool) {
@@ -150,7 +161,7 @@ async function crawlShard(tool, shard, rawDir) {
   }
 }
 
-/** First version in `versions` where `test` is false, given it is true at `lo` and false at `hi`. */
+/** First version in `versions` where `test` turns false, given it is true at `lo` and false at `hi`. */
 async function firstRejecting(versions, lo, hi, test) {
   while (hi - lo > 1) {
     const mid = (lo + hi) >> 1;
@@ -159,6 +170,8 @@ async function firstRejecting(versions, lo, hi, test) {
   }
   return versions[hi];
 }
+
+const older = (a, b) => (a && compareVersions(a, b) < 0 ? a : b);
 
 async function build(tool, rawDir) {
   const data = (await readData(tool)) ?? { package: TOOLS[tool].pkg, versions: {}, commands: {} };
@@ -176,12 +189,14 @@ async function build(tool, rawDir) {
   for (const { version, commands } of raw) {
     for (const [command, { flags, subs }] of Object.entries(commands)) {
       const entry = (data.commands[command] ??= { from: version, flags: {} });
+      entry.from = older(entry.from, version);
+      if (entry.gone && compareVersions(version, entry.gone) > 0) delete entry.gone; // it came back
       last.set(command, version);
       const aliases = Object.entries(subs).flatMap(([name, list]) => list.map((a) => [a, name]));
       if (aliases.length) entry.aliases = { ...entry.aliases, ...Object.fromEntries(aliases) };
       for (const [flag, info] of Object.entries(flags)) {
         const old = entry.flags[flag];
-        entry.flags[flag] = { from: old?.from ?? version, ...info };
+        entry.flags[flag] = { from: older(old?.from, version), ...info };
         last.set(`${command} ${flag}`, version);
       }
     }
@@ -212,8 +227,15 @@ async function build(tool, rawDir) {
     const missing = [...everywhere].filter((flag) => !(flag in entry.flags));
     for (let i = 0; i < missing.length; i += 16) {
       await Promise.all(missing.slice(i, i + 16).map(async (flag) => {
-        if (await accepts(tool, newest, command, flag)) entry.flags[flag] = { from: entry.from, hidden: true };
+        if (await accepts(tool, newest, command, flag)) entry.flags[flag] = { hidden: true };
       }));
+    }
+    // Nothing lists these, so ask older versions when they began.
+    for (const [flag, info] of Object.entries(entry.flags).filter(([, info]) => !info.from)) {
+      const rejects = async (v) => !(await accepts(tool, v, command, flag));
+      const first = versions.indexOf(entry.from);
+      const last = versions.length - 1;
+      info.from = (await rejects(versions[first])) ? await firstRejecting(versions, first, last, rejects) : entry.from;
     }
   }
 

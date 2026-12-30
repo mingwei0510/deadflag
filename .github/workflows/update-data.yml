@@ -17,6 +17,7 @@ jobs:
         shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v7
+        with: { persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
       - run: node scripts/probe.mjs crawl ${{ matrix.tool }} ${{ matrix.shard }}/5 raw
@@ -26,20 +27,32 @@ jobs:
     needs: crawl
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v7
+        with: { persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
       - uses: actions/download-artifact@v8
         with: { path: raw, pattern: "raw-*", merge-multiple: true }
       - run: mkdir -p raw && node scripts/probe.mjs build codex raw && node scripts/probe.mjs build claude raw
       - run: node --test
-      - name: Commit new versions
-        run: |
+      - uses: actions/upload-artifact@v7
+        with: { name: data, path: "data/c*.json" }
+  # The only job that can write. It runs no CLI and installs nothing.
+  commit:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: data, path: data }
+      - run: |
           git add data
           git diff --cached --quiet && exit 0
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "data: add new CLI versions"
-          git push
+          git push origin main
+      - name: Move the v0 tag, which the README tells people to use
+        run: git push origin +HEAD:refs/tags/v0

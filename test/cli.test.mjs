@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -48,4 +51,23 @@ test("wrong usage exits with 2 and says why", () => {
     assert.equal(status, 2, args.join(" "));
     assert.match(stderr, message);
   }
+});
+
+test("outside git: reads release.yml, skips release notes and links", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "deadflag 測試 "));
+  try {
+    mkdirSync(path.join(dir, "sub"));
+    for (const name of ["release.yml", "release.sh", "RELEASES.md", "CHANGELOG", "history.md"]) writeFileSync(path.join(dir, "sub", name), "codex exec --full-auto x\n");
+    symlinkSync(dir, path.join(dir, "sub", "loop"), "junction");
+    const { findings, files } = JSON.parse(run(["--json", dir]).stdout);
+    assert.deepEqual([files, findings.map((f) => path.posix.basename(f.file)).sort()], [2, ["release.sh", "release.yml"]]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a version newer than the data is not claimed as checked", () => {
+  const { stderr, stdout } = run(["--codex", "999.0.0", "test/fixtures"]);
+  assert.match(stderr, /codex 999\.0\.0 is newer than this copy of deadflag knows\. Checking against \d/);
+  assert.doesNotMatch(stdout, /999/);
 });

@@ -38,6 +38,14 @@
     },
     "bare": [
       "exec"
+    ],
+    "trailing": [
+      "debug landlock",
+      "debug seatbelt",
+      "sandbox",
+      "sandbox linux",
+      "sandbox macos",
+      "sandbox windows"
     ]
   },
   "claude": {
@@ -78,6 +86,7 @@
     "fix": {
       "--mcp-debug": "Use `--debug`."
     },
-    "bare": []
+    "bare": [],
+    "trailing": []
   }
 }

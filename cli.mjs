@@ -18,7 +18,7 @@ Exit codes: 0 nothing found, 1 something found, 2 wrong usage.
 A line with, or right after, a \`deadflag-ignore\` comment is skipped.`;
 
 // Release notes describe old flags on purpose. The rest is not written by hand.
-const SKIP = /(?:^|[/])(?:node_modules|vendor|third_party|[.]git)[/]|(?:^|[/])(?:changelog|history|releases?|release[-_]notes)[^/]*$|[.](?:lock|map|min[.]js|svg)$|-lock[.](?:json|yaml)$/i;
+const SKIP = /(?:^|[/])(?:node_modules|vendor|third_party|[.]git)[/]|(?:^|[/])(?:changelog|history|releases?|release[-_]notes)[^/.]*(?:[.](?:md|mdx|markdown|txt|rst|adoc))?$|[.](?:lock|map|min[.]js|svg)$|-lock[.](?:json|yaml)$/i;
 const MAX_BYTES = 2_000_000;
 
 function listFiles(target) {
@@ -28,9 +28,18 @@ function listFiles(target) {
     const out = execFileSync("git", ["ls-files", "-z", "-co", "--exclude-standard"], { cwd: target, stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 });
     names = out.toString().split("\0").filter(Boolean);
   } catch {
-    names = readdirSync(target, { recursive: true }).map(String);
+    names = walk(target, "");
   }
   return names.map((name) => name.replaceAll(path.sep, "/")).filter((name) => !SKIP.test(name)).map((name) => path.join(target, name));
+}
+
+/** Used outside a git repository. Does not follow links, which can form loops. */
+function walk(root, folder) {
+  return readdirSync(path.join(root, folder), { withFileTypes: true }).flatMap((entry) => {
+    const name = folder ? `${folder}/${entry.name}` : entry.name;
+    if (entry.isFile()) return [name];
+    return entry.isDirectory() && !SKIP.test(`${name}/`) ? walk(root, name) : [];
+  });
 }
 
 function readText(file) {
@@ -55,6 +64,7 @@ function main() {
   });
   if (values.help) return console.log(HELP);
   const tools = loadTools(values);
+  for (const { note } of tools) if (note) console.error(`deadflag: ${note}`);
   const files = [...new Set((positionals.length ? positionals : ["."]).flatMap(listFiles))];
   let checked = 0;
   const findings = files.flatMap((file) => {
