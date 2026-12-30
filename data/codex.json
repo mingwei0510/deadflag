@@ -1,0 +1,3975 @@
+{
+ "package": "@openai/codex",
+ "versions": {
+  "0.1.2505172116": "2025-05-18",
+  "0.1.2505172129": "2025-05-18",
+  "0.1.2505191453": "2025-05-19",
+  "0.2.0": "2025-07-08",
+  "0.3.0": "2025-07-08",
+  "0.4.0": "2025-07-09",
+  "0.5.0": "2025-07-10",
+  "0.7.0": "2025-07-14",
+  "0.8.0": "2025-07-19",
+  "0.9.0": "2025-07-23",
+  "0.10.0": "2025-07-24",
+  "0.11.0": "2025-08-02",
+  "0.12.0": "2025-08-05",
+  "0.13.0": "2025-08-05",
+  "0.14.0": "2025-08-06",
+  "0.16.0": "2025-08-07",
+  "0.19.0": "2025-08-08",
+  "0.20.0": "2025-08-09",
+  "0.21.0": "2025-08-12",
+  "0.22.0": "2025-08-15",
+  "0.23.0": "2025-08-20",
+  "0.24.0": "2025-08-26",
+  "0.25.0": "2025-08-27",
+  "0.26.0": "2025-08-29",
+  "0.27.0": "2025-08-29",
+  "0.28.0": "2025-09-02",
+  "0.29.0": "2025-09-03",
+  "0.30.0": "2025-09-05",
+  "0.31.0": "2025-09-08",
+  "0.32.0": "2025-09-10",
+  "0.33.0": "2025-09-10",
+  "0.34.0": "2025-09-10",
+  "0.36.0": "2025-09-15",
+  "0.38.0": "2025-09-17",
+  "0.39.0": "2025-09-18",
+  "0.40.0": "2025-09-23",
+  "0.41.0": "2025-09-24",
+  "0.42.0": "2025-09-26",
+  "0.44.0": "2025-10-03",
+  "0.45.0": "2025-10-06",
+  "0.46.0": "2025-10-09",
+  "0.47.0": "2025-10-17",
+  "0.48.0": "2025-10-23",
+  "0.49.0": "2025-10-24",
+  "0.50.0": "2025-10-25",
+  "0.52.0": "2025-10-30",
+  "0.53.0": "2025-10-31",
+  "0.55.0": "2025-11-04",
+  "0.56.0": "2025-11-07",
+  "0.57.0": "2025-11-09",
+  "0.58.0": "2025-11-13",
+  "0.59.0": "2025-11-19",
+  "0.60.1": "2025-11-19",
+  "0.61.0": "2025-11-20",
+  "0.63.0": "2025-11-21",
+  "0.64.0": "2025-12-02",
+  "0.65.0": "2025-12-04",
+  "0.66.0": "2025-12-09",
+  "0.69.0": "2025-12-10",
+  "0.71.0": "2025-12-11",
+  "0.72.0": "2025-12-13",
+  "0.73.0": "2025-12-15",
+  "0.74.0": "2025-12-18",
+  "0.75.0": "2025-12-18",
+  "0.76.0": "2025-12-19",
+  "0.77.0": "2025-12-21",
+  "0.78.0": "2026-01-06",
+  "0.79.0": "2026-01-07",
+  "0.80.0": "2026-01-09",
+  "0.81.0": "2026-01-14",
+  "0.84.0": "2026-01-15",
+  "0.85.0": "2026-01-15",
+  "0.86.0": "2026-01-16",
+  "0.87.0": "2026-01-16",
+  "0.88.0": "2026-01-21",
+  "0.89.0": "2026-01-22",
+  "0.90.0": "2026-01-25",
+  "0.91.0": "2026-01-25",
+  "0.92.0": "2026-01-27",
+  "0.93.0": "2026-01-31",
+  "0.94.0": "2026-02-02",
+  "0.95.0": "2026-02-04",
+  "0.96.0": "2026-02-04",
+  "0.97.0": "2026-02-05",
+  "0.98.0": "2026-02-05",
+  "0.99.0": "2026-02-11",
+  "0.100.0": "2026-02-12",
+  "0.101.0": "2026-02-12",
+  "0.102.0": "2026-02-17",
+  "0.103.0": "2026-02-17",
+  "0.104.0": "2026-02-18",
+  "0.105.0": "2026-02-25",
+  "0.106.0": "2026-02-26",
+  "0.107.0": "2026-03-02",
+  "0.110.0": "2026-03-05",
+  "0.111.0": "2026-03-05",
+  "0.112.0": "2026-03-08",
+  "0.113.0": "2026-03-10",
+  "0.114.0": "2026-03-11",
+  "0.115.0": "2026-03-16",
+  "0.116.0": "2026-03-19",
+  "0.117.0": "2026-03-26",
+  "0.118.0": "2026-03-31",
+  "0.119.0": "2026-04-10",
+  "0.120.0": "2026-04-11",
+  "0.121.0": "2026-04-15",
+  "0.122.0": "2026-04-20",
+  "0.123.0": "2026-04-23",
+  "0.124.0": "2026-04-23",
+  "0.125.0": "2026-04-24",
+  "0.128.0": "2026-04-30",
+  "0.129.0": "2026-05-07",
+  "0.130.0": "2026-05-08",
+  "0.131.0": "2026-05-18",
+  "0.132.0": "2026-05-20",
+  "0.133.0": "2026-05-21",
+  "0.134.0": "2026-05-26",
+  "0.135.0": "2026-05-28",
+  "0.136.0": "2026-06-01",
+  "0.137.0": "2026-06-04",
+  "0.138.0": "2026-06-08",
+  "0.139.0": "2026-06-09",
+  "0.140.0": "2026-06-15",
+  "0.141.0": "2026-06-18",
+  "0.142.0": "2026-06-22",
+  "0.142.1": "2026-06-25",
+  "0.142.2": "2026-06-25",
+  "0.142.3": "2026-06-26",
+  "0.142.4": "2026-06-29",
+  "0.142.5": "2026-07-01",
+  "0.143.0": "2026-07-08",
+  "0.144.0": "2026-07-09",
+  "0.144.1": "2026-07-09",
+  "0.144.2": "2026-07-13",
+  "0.144.3": "2026-07-13",
+  "0.144.4": "2026-07-14",
+  "0.144.5": "2026-07-16",
+  "0.144.6": "2026-07-18",
+  "0.145.0": "2026-07-21",
+  "0.146.0": "2026-07-29",
+  "0.146.1": "2026-08-05",
+  "0.147.0": "2026-08-07",
+  "0.148.0": "2026-08-18",
+  "0.149.0": "2026-08-20",
+  "0.149.1": "2026-08-24",
+  "0.150.0": "2026-08-26",
+  "0.150.1": "2026-08-27",
+  "0.151.0": "2026-08-29",
+  "0.152.0": "2026-09-01",
+  "0.152.1": "2026-09-01",
+  "0.153.0": "2026-09-03",
+  "0.153.1": "2026-09-03",
+  "0.153.2": "2026-09-03",
+  "0.153.3": "2026-09-04",
+  "0.153.4": "2026-09-04",
+  "0.154.0": "2026-09-09",
+  "0.155.0": "2026-09-17",
+  "0.155.1": "2026-09-18",
+  "0.156.0": "2026-09-22",
+  "0.156.1": "2026-09-23",
+  "0.157.0": "2026-09-25",
+  "0.157.1": "2026-09-26",
+  "0.158.0": "2026-09-28",
+  "0.159.0": "2026-09-29",
+  "0.159.1": "2026-09-29",
+  "0.159.2": "2026-09-30",
+  "0.159.3": "2026-09-30",
+  "0.160.0": "2026-10-01",
+  "0.160.1": "2026-10-05",
+  "0.161.0": "2026-10-07",
+  "0.162.0": "2026-10-08",
+  "0.162.1": "2026-10-09",
+  "0.163.0": "2026-10-15",
+  "0.164.0": "2026-10-23",
+  "0.165.0": "2026-10-27",
+  "0.166.0": "2026-10-29",
+  "0.167.0": "2026-11-06",
+  "0.167.1": "2026-11-10",
+  "0.167.2": "2026-11-11",
+  "0.168.0": "2026-11-13",
+  "0.169.0": "2026-11-13",
+  "0.169.1": "2026-11-17",
+  "0.170.0": "2026-11-18",
+  "0.171.0": "2026-11-20",
+  "0.172.0": "2026-11-24",
+  "0.173.0": "2026-12-02",
+  "0.174.0": "2026-12-04",
+  "0.175.0": "2026-12-09",
+  "0.176.0": "2026-12-10",
+  "0.176.1": "2026-12-11",
+  "0.177.0": "2026-12-11",
+  "0.177.1": "2026-12-11",
+  "0.177.3": "2026-12-11",
+  "0.177.4": "2026-12-12",
+  "0.178.0": "2026-12-15",
+  "0.179.0": "2026-12-17",
+  "0.180.0": "2026-12-23"
+ },
+ "commands": {
+  "": {
+   "from": "0.1.2505172116",
+   "flags": {
+    "--version": {
+     "from": "0.1.2505172116",
+     "short": "-V"
+    },
+    "--help": {
+     "from": "0.1.2505172116",
+     "short": "-h"
+    },
+    "--model": {
+     "from": "0.1.2505172116",
+     "short": "-m",
+     "value": "required"
+    },
+    "--provider": {
+     "from": "0.1.2505172116",
+     "short": "-p",
+     "value": "required",
+     "gone": "0.2.0"
+    },
+    "--image": {
+     "from": "0.1.2505172116",
+     "short": "-i",
+     "value": "required"
+    },
+    "--view": {
+     "from": "0.1.2505172116",
+     "short": "-v",
+     "value": "required",
+     "gone": "0.2.0"
+    },
+    "--history": {
+     "from": "0.1.2505172116",
+     "gone": "0.2.0"
+    },
+    "--login": {
+     "from": "0.1.2505172116",
+     "gone": "0.2.0"
+    },
+    "--free": {
+     "from": "0.1.2505172116",
+     "gone": "0.2.0"
+    },
+    "--quiet": {
+     "from": "0.1.2505172116",
+     "short": "-q",
+     "gone": "0.2.0"
+    },
+    "--config": {
+     "from": "0.1.2505172116",
+     "short": "-c",
+     "value": "required"
+    },
+    "--writable-root": {
+     "from": "0.1.2505172116",
+     "short": "-w",
+     "value": "required",
+     "gone": "0.2.0"
+    },
+    "--approval-mode": {
+     "from": "0.1.2505172116",
+     "short": "-a",
+     "value": "required",
+     "gone": "0.2.0"
+    },
+    "--auto-edit": {
+     "from": "0.1.2505172116",
+     "gone": "0.2.0"
+    },
+    "--full-auto": {
+     "from": "0.1.2505172116",
+     "gone": "0.128.0"
+    },
+    "--no-project-doc": {
+     "from": "0.1.2505172116",
+     "gone": "0.2.0"
+    },
+    "--project-doc": {
+     "from": "0.1.2505172116",
+     "value": "required",
+     "gone": "0.2.0"
+    },
+    "--full-stdout": {
+     "from": "0.1.2505172116",
+     "gone": "0.2.0"
+    },
+    "--notify": {
+     "from": "0.1.2505172116",
+     "gone": "0.2.0"
+    },
+    "--disable-response-storage": {
+     "from": "0.1.2505172116",
+     "gone": "0.2.0"
+    },
+    "--flex-mode": {
+     "from": "0.1.2505172116",
+     "gone": "0.2.0"
+    },
+    "--reasoning": {
+     "from": "0.1.2505172116",
+     "value": "required",
+     "gone": "0.2.0"
+    },
+    "--dangerously-auto-approve-everything": {
+     "from": "0.1.2505172116",
+     "gone": "0.2.0"
+    },
+    "--full-context": {
+     "from": "0.1.2505172116",
+     "short": "-f",
+     "gone": "0.2.0"
+    },
+    "--profile": {
+     "from": "0.2.0",
+     "short": "-p",
+     "value": "required"
+    },
+    "--ask-for-approval": {
+     "from": "0.2.0",
+     "short": "-a",
+     "value": "required"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.2.0"
+    },
+    "--cd": {
+     "from": "0.2.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--skip-git-repo-check": {
+     "from": "0.2.0",
+     "gone": "0.16.0"
+    },
+    "--sandbox": {
+     "from": "0.3.0",
+     "short": "-s",
+     "value": "required"
+    },
+    "--oss": {
+     "from": "0.13.0"
+    },
+    "--search": {
+     "from": "0.24.0"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--add-dir": {
+     "from": "0.48.0",
+     "value": "required"
+    },
+    "--local-provider": {
+     "from": "0.59.0",
+     "value": "required"
+    },
+    "--no-alt-screen": {
+     "from": "0.81.0"
+    },
+    "--remote": {
+     "from": "0.116.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.117.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.131.0"
+    },
+    "--profile-v2": {
+     "from": "0.131.0",
+     "value": "required",
+     "gone": "0.134.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.131.0"
+    },
+    "--approve-for-me": {
+     "from": "0.147.0"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--no-daemon": {
+     "from": "0.156.0"
+    },
+    "--cloud": {
+     "from": "0.174.0"
+    },
+    "--env": {
+     "from": "0.174.0",
+     "value": "required"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.1.2505172116"
+    },
+    "--not-so-yolo": {
+     "hidden": true,
+     "from": "0.1.2505172116"
+    }
+   },
+   "aliases": {
+    "e": "exec",
+    "p": "proto",
+    "debug": "sandbox"
+   },
+   "probed": true
+  },
+  "agents": {
+   "from": "0.149.0",
+   "flags": {
+    "--config": {
+     "from": "0.149.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--remote": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--cd": {
+     "from": "0.149.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--no-alt-screen": {
+     "from": "0.149.0"
+    },
+    "--help": {
+     "from": "0.149.0",
+     "short": "-h"
+    },
+    "--no-daemon": {
+     "from": "0.167.0"
+    },
+    "--cloud": {
+     "from": "0.174.0"
+    },
+    "--env": {
+     "from": "0.174.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "app-server": {
+   "from": "0.44.0",
+   "flags": {
+    "--config": {
+     "from": "0.44.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.44.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--analytics-default-enabled": {
+     "from": "0.81.0"
+    },
+    "--listen": {
+     "from": "0.100.0",
+     "value": "required"
+    },
+    "--session-source": {
+     "from": "0.116.0",
+     "value": "required",
+     "gone": "0.117.0"
+    },
+    "--ws-auth": {
+     "from": "0.117.0",
+     "value": "required"
+    },
+    "--ws-token-file": {
+     "from": "0.117.0",
+     "value": "required"
+    },
+    "--ws-shared-secret-file": {
+     "from": "0.117.0",
+     "value": "required"
+    },
+    "--ws-issuer": {
+     "from": "0.117.0",
+     "value": "required"
+    },
+    "--ws-audience": {
+     "from": "0.117.0",
+     "value": "required"
+    },
+    "--ws-max-clock-skew-seconds": {
+     "from": "0.117.0",
+     "value": "required"
+    },
+    "--ws-token-sha256": {
+     "from": "0.121.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.131.0"
+    },
+    "--stdio": {
+     "from": "0.136.0"
+    },
+    "--code-mode-host": {
+     "from": "0.146.0",
+     "value": "required"
+    },
+    "--startup-sign-out": {
+     "from": "0.164.0"
+    },
+    "--print-startup-config": {
+     "from": "0.164.0"
+    },
+    "--startup-client-info": {
+     "from": "0.164.0",
+     "value": "required"
+    },
+    "--cloud-skills-snapshot": {
+     "from": "0.164.0",
+     "value": "required"
+    },
+    "--startup-oauth": {
+     "from": "0.174.0"
+    },
+    "--log-dir": {
+     "from": "0.179.0",
+     "value": "required"
+    },
+    "--forced-login-method": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--remote-control": {
+     "hidden": true,
+     "from": "0.131.0"
+    }
+   },
+   "probed": true
+  },
+  "app-server daemon": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "app-server daemon bootstrap": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--remote-control": {
+     "from": "0.131.0"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "app-server daemon disable-remote-control": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "app-server daemon enable-remote-control": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "app-server daemon restart": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "app-server daemon start": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "app-server daemon stop": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "app-server daemon update": {
+   "from": "0.155.0",
+   "flags": {
+    "--config": {
+     "from": "0.155.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.155.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.155.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.155.0",
+     "short": "-h"
+    },
+    "--from-cli": {
+     "from": "0.156.0"
+    },
+    "--yes": {
+     "from": "0.156.0",
+     "short": "-y"
+    }
+   },
+   "probed": true
+  },
+  "app-server daemon version": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "app-server generate-json-schema": {
+   "from": "0.58.0",
+   "flags": {
+    "--config": {
+     "from": "0.58.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--out": {
+     "from": "0.58.0",
+     "short": "-o",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.58.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.58.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.58.0",
+     "short": "-h"
+    },
+    "--experimental": {
+     "from": "0.95.0"
+    }
+   },
+   "probed": true
+  },
+  "app-server generate-ts": {
+   "from": "0.58.0",
+   "flags": {
+    "--config": {
+     "from": "0.58.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--out": {
+     "from": "0.58.0",
+     "short": "-o",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.58.0",
+     "value": "required"
+    },
+    "--prettier": {
+     "from": "0.58.0",
+     "short": "-p",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.58.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.58.0",
+     "short": "-h"
+    },
+    "--experimental": {
+     "from": "0.95.0"
+    }
+   },
+   "probed": true
+  },
+  "app-server proxy": {
+   "from": "0.125.0",
+   "flags": {
+    "--config": {
+     "from": "0.125.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--sock": {
+     "from": "0.125.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.125.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.125.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.125.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "apply": {
+   "from": "0.7.0",
+   "flags": {
+    "--config": {
+     "from": "0.7.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.7.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    }
+   },
+   "gone": "0.175.0"
+  },
+  "archive": {
+   "from": "0.136.0",
+   "flags": {
+    "--remote": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--image": {
+     "from": "0.136.0",
+     "short": "-i",
+     "value": "required"
+    },
+    "--model": {
+     "from": "0.136.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--oss": {
+     "from": "0.136.0"
+    },
+    "--local-provider": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--profile": {
+     "from": "0.136.0",
+     "short": "-p",
+     "value": "required"
+    },
+    "--sandbox": {
+     "from": "0.136.0",
+     "short": "-s",
+     "value": "required"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.136.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.136.0"
+    },
+    "--cd": {
+     "from": "0.136.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--add-dir": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.136.0"
+    },
+    "--config": {
+     "from": "0.136.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.136.0",
+     "short": "-h"
+    },
+    "--approve-for-me": {
+     "from": "0.147.0"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.136.0"
+    },
+    "--not-so-yolo": {
+     "hidden": true,
+     "from": "0.147.0"
+    }
+   },
+   "probed": true
+  },
+  "cloud": {
+   "from": "0.44.0",
+   "flags": {
+    "--config": {
+     "from": "0.44.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.44.0",
+     "short": "-h"
+    },
+    "--version": {
+     "from": "0.44.0",
+     "short": "-V"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    }
+   },
+   "gone": "0.175.0"
+  },
+  "cloud apply": {
+   "from": "0.66.0",
+   "flags": {
+    "--attempt": {
+     "from": "0.66.0",
+     "value": "required"
+    },
+    "--config": {
+     "from": "0.66.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.66.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.66.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.66.0",
+     "short": "-h"
+    }
+   },
+   "gone": "0.175.0"
+  },
+  "cloud diff": {
+   "from": "0.66.0",
+   "flags": {
+    "--attempt": {
+     "from": "0.66.0",
+     "value": "required"
+    },
+    "--config": {
+     "from": "0.66.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.66.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.66.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.66.0",
+     "short": "-h"
+    }
+   },
+   "gone": "0.175.0"
+  },
+  "cloud exec": {
+   "from": "0.47.0",
+   "flags": {
+    "--config": {
+     "from": "0.47.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--env": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--attempts": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.47.0",
+     "short": "-h"
+    },
+    "--branch": {
+     "from": "0.66.0",
+     "value": "required"
+    }
+   },
+   "gone": "0.175.0"
+  },
+  "cloud list": {
+   "from": "0.88.0",
+   "flags": {
+    "--config": {
+     "from": "0.88.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--env": {
+     "from": "0.88.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.88.0",
+     "value": "required"
+    },
+    "--limit": {
+     "from": "0.88.0",
+     "value": "required"
+    },
+    "--cursor": {
+     "from": "0.88.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.88.0",
+     "value": "required"
+    },
+    "--json": {
+     "from": "0.88.0"
+    },
+    "--help": {
+     "from": "0.88.0",
+     "short": "-h"
+    }
+   },
+   "gone": "0.175.0"
+  },
+  "cloud status": {
+   "from": "0.66.0",
+   "flags": {
+    "--config": {
+     "from": "0.66.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.66.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.66.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.66.0",
+     "short": "-h"
+    }
+   },
+   "gone": "0.175.0"
+  },
+  "completion": {
+   "from": "0.4.0",
+   "flags": {
+    "--config": {
+     "from": "0.4.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.4.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "debug": {
+   "from": "0.2.0",
+   "flags": {
+    "--config": {
+     "from": "0.2.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.2.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.95.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.95.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "debug app-server": {
+   "from": "0.95.0",
+   "flags": {
+    "--config": {
+     "from": "0.95.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.95.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.95.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.95.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "debug app-server send-message-v2": {
+   "from": "0.95.0",
+   "flags": {
+    "--config": {
+     "from": "0.95.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.95.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.95.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.95.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "debug landlock": {
+   "from": "0.2.0",
+   "flags": {
+    "--config": {
+     "from": "0.2.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--full-auto": {
+     "from": "0.2.0"
+    },
+    "--help": {
+     "from": "0.2.0",
+     "short": "-h"
+    }
+   },
+   "gone": "0.45.0"
+  },
+  "debug models": {
+   "from": "0.122.0",
+   "flags": {
+    "--bundled": {
+     "from": "0.122.0"
+    },
+    "--config": {
+     "from": "0.122.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.122.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "debug prompt-input": {
+   "from": "0.119.0",
+   "flags": {
+    "--config": {
+     "from": "0.119.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--image": {
+     "from": "0.119.0",
+     "short": "-i",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.119.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.119.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.119.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "debug seatbelt": {
+   "from": "0.2.0",
+   "flags": {
+    "--config": {
+     "from": "0.2.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--full-auto": {
+     "from": "0.2.0"
+    },
+    "--help": {
+     "from": "0.2.0",
+     "short": "-h"
+    }
+   },
+   "gone": "0.45.0"
+  },
+  "delete": {
+   "from": "0.140.0",
+   "flags": {
+    "--remote": {
+     "from": "0.140.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.140.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.140.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.140.0",
+     "value": "required"
+    },
+    "--image": {
+     "from": "0.140.0",
+     "short": "-i",
+     "value": "required"
+    },
+    "--model": {
+     "from": "0.140.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--oss": {
+     "from": "0.140.0"
+    },
+    "--local-provider": {
+     "from": "0.140.0",
+     "value": "required"
+    },
+    "--profile": {
+     "from": "0.140.0",
+     "short": "-p",
+     "value": "required"
+    },
+    "--sandbox": {
+     "from": "0.140.0",
+     "short": "-s",
+     "value": "required"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.140.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.140.0"
+    },
+    "--cd": {
+     "from": "0.140.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--add-dir": {
+     "from": "0.140.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.140.0"
+    },
+    "--config": {
+     "from": "0.140.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--force": {
+     "from": "0.140.0"
+    },
+    "--help": {
+     "from": "0.140.0",
+     "short": "-h"
+    },
+    "--approve-for-me": {
+     "from": "0.147.0"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--not-so-yolo": {
+     "hidden": true,
+     "from": "0.147.0"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.140.0"
+    }
+   },
+   "probed": true
+  },
+  "doctor": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--json": {
+     "from": "0.131.0"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--summary": {
+     "from": "0.131.0"
+    },
+    "--all": {
+     "from": "0.131.0"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--no-color": {
+     "from": "0.131.0"
+    },
+    "--ascii": {
+     "from": "0.131.0"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    },
+    "--network-only": {
+     "from": "0.166.0"
+    }
+   },
+   "probed": true
+  },
+  "exec": {
+   "from": "0.2.0",
+   "flags": {
+    "--config": {
+     "from": "0.2.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--image": {
+     "from": "0.2.0",
+     "short": "-i",
+     "value": "required"
+    },
+    "--model": {
+     "from": "0.2.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--profile": {
+     "from": "0.2.0",
+     "short": "-p",
+     "value": "required"
+    },
+    "--full-auto": {
+     "from": "0.2.0",
+     "gone": "0.147.0"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.2.0"
+    },
+    "--cd": {
+     "from": "0.2.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--skip-git-repo-check": {
+     "from": "0.2.0"
+    },
+    "--color": {
+     "from": "0.2.0",
+     "value": "required"
+    },
+    "--output-last-message": {
+     "from": "0.2.0",
+     "short": "-o",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.2.0",
+     "short": "-h"
+    },
+    "--version": {
+     "from": "0.2.0",
+     "short": "-V"
+    },
+    "--sandbox": {
+     "from": "0.3.0",
+     "short": "-s",
+     "value": "required"
+    },
+    "--json": {
+     "from": "0.8.0"
+    },
+    "--oss": {
+     "from": "0.13.0"
+    },
+    "--output-schema": {
+     "from": "0.41.0",
+     "value": "required"
+    },
+    "--include-plan-tool": {
+     "from": "0.41.0",
+     "gone": "0.48.0"
+    },
+    "--experimental-json": {
+     "from": "0.42.0"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--local-provider": {
+     "from": "0.59.0",
+     "value": "required"
+    },
+    "--add-dir": {
+     "from": "0.59.0",
+     "value": "required"
+    },
+    "--ephemeral": {
+     "from": "0.99.0"
+    },
+    "--progress-cursor": {
+     "from": "0.105.0",
+     "gone": "0.117.0"
+    },
+    "--ignore-user-config": {
+     "from": "0.122.0"
+    },
+    "--ignore-rules": {
+     "from": "0.122.0"
+    },
+    "--strict-config": {
+     "from": "0.131.0"
+    },
+    "--profile-v2": {
+     "from": "0.131.0",
+     "value": "required",
+     "gone": "0.134.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.131.0"
+    },
+    "--approve-for-me": {
+     "from": "0.147.0"
+    },
+    "--thread-source": {
+     "from": "0.149.1",
+     "value": "required"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--cyber-access-program": {
+     "from": "0.161.0",
+     "value": "required"
+    },
+    "--trust": {
+     "from": "0.169.0"
+    },
+    "--remote": {
+     "from": "0.171.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.171.0",
+     "value": "required"
+    },
+    "--cloud": {
+     "from": "0.175.0"
+    },
+    "--env": {
+     "from": "0.175.0",
+     "value": "required"
+    },
+    "--subagents": {
+     "from": "0.179.0"
+    },
+    "--no-subagents": {
+     "from": "0.179.0"
+    },
+    "--web-search": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--approvals-reviewer": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--read-memories": {
+     "from": "0.180.0"
+    },
+    "--no-read-memories": {
+     "from": "0.180.0"
+    },
+    "--service-tier": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--reasoning-summary": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--verbosity": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--effort": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--not-so-yolo": {
+     "hidden": true,
+     "from": "0.147.0"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.16.0"
+    }
+   },
+   "probed": true
+  },
+  "exec fork": {
+   "from": "0.148.0",
+   "flags": {
+    "--config": {
+     "from": "0.148.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--image": {
+     "from": "0.148.0",
+     "short": "-i",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.148.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.148.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.148.0"
+    },
+    "--model": {
+     "from": "0.148.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.148.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.148.0"
+    },
+    "--skip-git-repo-check": {
+     "from": "0.148.0"
+    },
+    "--ephemeral": {
+     "from": "0.148.0"
+    },
+    "--ignore-user-config": {
+     "from": "0.148.0"
+    },
+    "--ignore-rules": {
+     "from": "0.148.0"
+    },
+    "--output-schema": {
+     "from": "0.148.0",
+     "value": "required"
+    },
+    "--json": {
+     "from": "0.148.0"
+    },
+    "--output-last-message": {
+     "from": "0.148.0",
+     "short": "-o",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.148.0",
+     "short": "-h"
+    },
+    "--thread-source": {
+     "from": "0.149.1",
+     "value": "required"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--cyber-access-program": {
+     "from": "0.161.0",
+     "value": "required"
+    },
+    "--trust": {
+     "from": "0.169.0"
+    },
+    "--remote": {
+     "from": "0.171.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.171.0",
+     "value": "required"
+    },
+    "--cloud": {
+     "from": "0.175.0"
+    },
+    "--env": {
+     "from": "0.175.0",
+     "value": "required"
+    },
+    "--web-search": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--approvals-reviewer": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--service-tier": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--reasoning-summary": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--verbosity": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--effort": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--experimental-json": {
+     "hidden": true,
+     "from": "0.148.0"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.148.0"
+    }
+   },
+   "probed": true
+  },
+  "exec resume": {
+   "from": "0.36.0",
+   "flags": {
+    "--last": {
+     "from": "0.36.0"
+    },
+    "--config": {
+     "from": "0.36.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.36.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--image": {
+     "from": "0.79.0",
+     "short": "-i",
+     "value": "required"
+    },
+    "--model": {
+     "from": "0.79.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--full-auto": {
+     "from": "0.79.0",
+     "gone": "0.147.0"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.79.0"
+    },
+    "--skip-git-repo-check": {
+     "from": "0.79.0"
+    },
+    "--json": {
+     "from": "0.79.0"
+    },
+    "--all": {
+     "from": "0.88.0"
+    },
+    "--ephemeral": {
+     "from": "0.99.0"
+    },
+    "--output-last-message": {
+     "from": "0.105.0",
+     "short": "-o",
+     "value": "required"
+    },
+    "--ignore-user-config": {
+     "from": "0.122.0"
+    },
+    "--ignore-rules": {
+     "from": "0.122.0"
+    },
+    "--strict-config": {
+     "from": "0.131.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.131.0"
+    },
+    "--output-schema": {
+     "from": "0.132.0",
+     "value": "required"
+    },
+    "--thread-source": {
+     "from": "0.149.1",
+     "value": "required"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--cyber-access-program": {
+     "from": "0.161.0",
+     "value": "required"
+    },
+    "--trust": {
+     "from": "0.169.0"
+    },
+    "--remote": {
+     "from": "0.171.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.171.0",
+     "value": "required"
+    },
+    "--cloud": {
+     "from": "0.175.0"
+    },
+    "--env": {
+     "from": "0.175.0",
+     "value": "required"
+    },
+    "--web-search": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--approvals-reviewer": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--reasoning-summary": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--verbosity": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--effort": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--experimental-json": {
+     "hidden": true,
+     "from": "0.79.0"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.79.0"
+    }
+   },
+   "probed": true
+  },
+  "exec review": {
+   "from": "0.65.0",
+   "flags": {
+    "--config": {
+     "from": "0.65.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--uncommitted": {
+     "from": "0.65.0"
+    },
+    "--base": {
+     "from": "0.65.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.65.0",
+     "value": "required"
+    },
+    "--commit": {
+     "from": "0.65.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.65.0",
+     "value": "required"
+    },
+    "--title": {
+     "from": "0.65.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.65.0",
+     "short": "-h"
+    },
+    "--model": {
+     "from": "0.79.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--full-auto": {
+     "from": "0.79.0",
+     "gone": "0.147.0"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.79.0"
+    },
+    "--skip-git-repo-check": {
+     "from": "0.79.0"
+    },
+    "--json": {
+     "from": "0.79.0"
+    },
+    "--ephemeral": {
+     "from": "0.99.0"
+    },
+    "--output-last-message": {
+     "from": "0.105.0",
+     "short": "-o",
+     "value": "required"
+    },
+    "--ignore-user-config": {
+     "from": "0.122.0"
+    },
+    "--ignore-rules": {
+     "from": "0.122.0"
+    },
+    "--strict-config": {
+     "from": "0.131.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.131.0"
+    },
+    "--output-schema": {
+     "from": "0.132.0",
+     "value": "required"
+    },
+    "--thread-source": {
+     "from": "0.149.1",
+     "value": "required"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--cyber-access-program": {
+     "from": "0.161.0",
+     "value": "required"
+    },
+    "--trust": {
+     "from": "0.169.0"
+    },
+    "--remote": {
+     "from": "0.171.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.171.0",
+     "value": "required"
+    },
+    "--cloud": {
+     "from": "0.175.0"
+    },
+    "--env": {
+     "from": "0.175.0",
+     "value": "required"
+    },
+    "--read-memories": {
+     "from": "0.180.0"
+    },
+    "--no-read-memories": {
+     "from": "0.180.0"
+    },
+    "--service-tier": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--reasoning-summary": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--verbosity": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--effort": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--experimental-json": {
+     "hidden": true,
+     "from": "0.79.0"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.79.0"
+    }
+   },
+   "probed": true
+  },
+  "exec-server": {
+   "from": "0.119.0",
+   "flags": {
+    "--config": {
+     "from": "0.119.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--listen": {
+     "from": "0.119.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.119.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.119.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.119.0",
+     "short": "-h"
+    },
+    "--remote": {
+     "from": "0.129.0",
+     "value": "required"
+    },
+    "--executor-id": {
+     "from": "0.129.0",
+     "value": "required",
+     "gone": "0.133.0"
+    },
+    "--name": {
+     "from": "0.129.0",
+     "value": "required"
+    },
+    "--use-agent-identity-auth": {
+     "from": "0.132.0"
+    },
+    "--strict-config": {
+     "from": "0.133.0"
+    },
+    "--environment-id": {
+     "from": "0.133.0",
+     "value": "required"
+    },
+    "--concurrent-requests": {
+     "from": "0.147.0",
+     "value": "required"
+    },
+    "--exit-on-stdin-close": {
+     "from": "0.147.0"
+    },
+    "--remote-transport": {
+     "from": "0.154.0",
+     "value": "required"
+    },
+    "--aws-sigv4": {
+     "from": "0.154.0"
+    },
+    "--aws-profile": {
+     "from": "0.154.0",
+     "value": "required"
+    },
+    "--aws-region": {
+     "from": "0.154.0",
+     "value": "required"
+    },
+    "--aws-service": {
+     "from": "0.154.0",
+     "value": "required"
+    },
+    "--linux-sandbox-pid-namespace": {
+     "from": "0.158.0",
+     "value": "required"
+    },
+    "--ws-auth": {
+     "from": "0.158.0",
+     "value": "required"
+    },
+    "--ws-token-file": {
+     "from": "0.158.0",
+     "value": "required"
+    },
+    "--ws-token-sha256": {
+     "from": "0.158.0",
+     "value": "required"
+    },
+    "--ws-shared-secret-file": {
+     "from": "0.158.0",
+     "value": "required"
+    },
+    "--ws-issuer": {
+     "from": "0.158.0",
+     "value": "required"
+    },
+    "--ws-audience": {
+     "from": "0.158.0",
+     "value": "required"
+    },
+    "--ws-max-clock-skew-seconds": {
+     "from": "0.158.0",
+     "value": "required"
+    },
+    "--proxy-private-ips-via-upstream": {
+     "from": "0.159.0"
+    },
+    "--executor-credential-stdin": {
+     "from": "0.164.0"
+    },
+    "--registration-bearer-stdin": {
+     "from": "0.168.0"
+    },
+    "--chatgpt-token-stdin": {
+     "from": "0.168.0"
+    },
+    "--chatgpt-account-id": {
+     "from": "0.168.0",
+     "value": "required"
+    },
+    "--linux-sandbox-transparent-tcp": {
+     "from": "0.171.0"
+    },
+    "--tcp-upstream-proxy": {
+     "from": "0.171.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "exec-server forward": {
+   "from": "0.149.0",
+   "flags": {
+    "--config": {
+     "from": "0.149.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--connect": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.149.0"
+    },
+    "--disable": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--remote": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--environment-id": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--name": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--use-agent-identity-auth": {
+     "from": "0.149.0"
+    },
+    "--exit-on-stdin-close": {
+     "from": "0.149.0"
+    },
+    "--help": {
+     "from": "0.149.0",
+     "short": "-h"
+    },
+    "--remote-transport": {
+     "from": "0.154.0",
+     "value": "required"
+    },
+    "--aws-sigv4": {
+     "from": "0.154.0"
+    },
+    "--aws-profile": {
+     "from": "0.154.0",
+     "value": "required"
+    },
+    "--aws-region": {
+     "from": "0.154.0",
+     "value": "required"
+    },
+    "--aws-service": {
+     "from": "0.154.0",
+     "value": "required"
+    },
+    "--linux-sandbox-pid-namespace": {
+     "from": "0.158.0",
+     "value": "required"
+    },
+    "--proxy-private-ips-via-upstream": {
+     "from": "0.159.0"
+    },
+    "--executor-credential-stdin": {
+     "from": "0.164.0"
+    },
+    "--registration-bearer-stdin": {
+     "from": "0.168.0"
+    },
+    "--linux-sandbox-transparent-tcp": {
+     "from": "0.171.0"
+    },
+    "--tcp-upstream-proxy": {
+     "from": "0.171.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "features": {
+   "from": "0.47.0",
+   "flags": {
+    "--config": {
+     "from": "0.47.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.47.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "features disable": {
+   "from": "0.93.0",
+   "flags": {
+    "--config": {
+     "from": "0.93.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.93.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.93.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.93.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "features enable": {
+   "from": "0.93.0",
+   "flags": {
+    "--config": {
+     "from": "0.93.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.93.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.93.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.93.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "features list": {
+   "from": "0.47.0",
+   "flags": {
+    "--config": {
+     "from": "0.47.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.47.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "fork": {
+   "from": "0.81.0",
+   "flags": {
+    "--config": {
+     "from": "0.81.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--last": {
+     "from": "0.81.0"
+    },
+    "--all": {
+     "from": "0.81.0"
+    },
+    "--enable": {
+     "from": "0.81.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.81.0",
+     "value": "required"
+    },
+    "--image": {
+     "from": "0.81.0",
+     "short": "-i",
+     "value": "required"
+    },
+    "--model": {
+     "from": "0.81.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--oss": {
+     "from": "0.81.0"
+    },
+    "--local-provider": {
+     "from": "0.81.0",
+     "value": "required"
+    },
+    "--profile": {
+     "from": "0.81.0",
+     "short": "-p",
+     "value": "required"
+    },
+    "--sandbox": {
+     "from": "0.81.0",
+     "short": "-s",
+     "value": "required"
+    },
+    "--ask-for-approval": {
+     "from": "0.81.0",
+     "short": "-a",
+     "value": "required"
+    },
+    "--full-auto": {
+     "from": "0.81.0",
+     "gone": "0.128.0"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.81.0"
+    },
+    "--cd": {
+     "from": "0.81.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--search": {
+     "from": "0.81.0"
+    },
+    "--add-dir": {
+     "from": "0.81.0",
+     "value": "required"
+    },
+    "--no-alt-screen": {
+     "from": "0.81.0"
+    },
+    "--help": {
+     "from": "0.81.0",
+     "short": "-h"
+    },
+    "--version": {
+     "from": "0.81.0",
+     "short": "-V"
+    },
+    "--remote": {
+     "from": "0.116.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.117.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.131.0"
+    },
+    "--profile-v2": {
+     "from": "0.131.0",
+     "value": "required",
+     "gone": "0.134.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.131.0"
+    },
+    "--approve-for-me": {
+     "from": "0.147.0"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--no-daemon": {
+     "from": "0.156.0"
+    },
+    "--cloud": {
+     "from": "0.174.0"
+    },
+    "--env": {
+     "from": "0.174.0",
+     "value": "required"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.81.0"
+    },
+    "--not-so-yolo": {
+     "hidden": true,
+     "from": "0.147.0"
+    }
+   },
+   "probed": true
+  },
+  "login": {
+   "from": "0.2.0",
+   "flags": {
+    "--config": {
+     "from": "0.2.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.2.0",
+     "short": "-h"
+    },
+    "--api-key": {
+     "from": "0.11.0",
+     "value": "required"
+    },
+    "--with-api-key": {
+     "from": "0.45.0"
+    },
+    "--device-auth": {
+     "from": "0.46.0"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--with-agent-identity": {
+     "from": "0.128.0",
+     "gone": "0.129.0"
+    },
+    "--with-access-token": {
+     "from": "0.129.0"
+    }
+   },
+   "probed": true
+  },
+  "login status": {
+   "from": "0.11.0",
+   "flags": {
+    "--config": {
+     "from": "0.11.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.11.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "logout": {
+   "from": "0.16.0",
+   "flags": {
+    "--config": {
+     "from": "0.16.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.16.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "marketplace": {
+   "from": "0.121.0",
+   "flags": {
+    "--config": {
+     "from": "0.121.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.121.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.121.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.121.0",
+     "short": "-h"
+    }
+   },
+   "gone": "0.122.0"
+  },
+  "marketplace add": {
+   "from": "0.121.0",
+   "flags": {
+    "--config": {
+     "from": "0.121.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--ref": {
+     "from": "0.121.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.121.0",
+     "value": "required"
+    },
+    "--sparse": {
+     "from": "0.121.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.121.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.121.0",
+     "short": "-h"
+    }
+   },
+   "gone": "0.122.0"
+  },
+  "mcp": {
+   "from": "0.2.0",
+   "flags": {
+    "--config": {
+     "from": "0.2.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.2.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "mcp add": {
+   "from": "0.36.0",
+   "flags": {
+    "--config": {
+     "from": "0.36.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--env": {
+     "from": "0.36.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.36.0",
+     "short": "-h"
+    },
+    "--url": {
+     "from": "0.46.0",
+     "value": "required"
+    },
+    "--bearer-token-env-var": {
+     "from": "0.46.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--oauth-client-id": {
+     "from": "0.134.0",
+     "value": "required"
+    },
+    "--oauth-resource": {
+     "from": "0.134.0",
+     "value": "required"
+    },
+    "--oauth-client-registration": {
+     "from": "0.148.0",
+     "value": "required"
+    },
+    "--oauth-client-secret": {
+     "from": "0.158.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "mcp get": {
+   "from": "0.36.0",
+   "flags": {
+    "--config": {
+     "from": "0.36.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--json": {
+     "from": "0.36.0"
+    },
+    "--help": {
+     "from": "0.36.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "mcp list": {
+   "from": "0.36.0",
+   "flags": {
+    "--config": {
+     "from": "0.36.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--json": {
+     "from": "0.36.0"
+    },
+    "--help": {
+     "from": "0.36.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "mcp login": {
+   "from": "0.45.0",
+   "flags": {
+    "--config": {
+     "from": "0.45.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.45.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--scopes": {
+     "from": "0.48.0",
+     "value": "required"
+    },
+    "--oauth-client-registration": {
+     "from": "0.148.0",
+     "value": "required"
+    },
+    "--no-browser": {
+     "from": "0.156.0"
+    }
+   },
+   "probed": true
+  },
+  "mcp logout": {
+   "from": "0.45.0",
+   "flags": {
+    "--config": {
+     "from": "0.45.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.45.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "mcp remove": {
+   "from": "0.36.0",
+   "flags": {
+    "--config": {
+     "from": "0.36.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.36.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "mcp serve": {
+   "from": "0.36.0",
+   "flags": {
+    "--config": {
+     "from": "0.36.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.36.0",
+     "short": "-h"
+    }
+   },
+   "gone": "0.44.0"
+  },
+  "mcp-server": {
+   "from": "0.44.0",
+   "flags": {
+    "--config": {
+     "from": "0.44.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.44.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.131.0"
+    }
+   },
+   "gone": "0.154.0"
+  },
+  "migrate-nfs-db": {
+   "from": "0.164.0",
+   "flags": {
+    "--config": {
+     "from": "0.164.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--staging-dir": {
+     "from": "0.164.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.164.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.164.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.164.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "migrate-rollouts": {
+   "from": "0.148.0",
+   "flags": {
+    "--apply": {
+     "from": "0.148.0"
+    },
+    "--config": {
+     "from": "0.148.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.148.0",
+     "value": "required"
+    },
+    "--thread": {
+     "from": "0.148.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.148.0",
+     "value": "required"
+    },
+    "--max-mib-per-second": {
+     "from": "0.148.0",
+     "value": "required"
+    },
+    "--json": {
+     "from": "0.148.0"
+    },
+    "--verbose": {
+     "from": "0.148.0"
+    },
+    "--help": {
+     "from": "0.148.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "plugin": {
+   "from": "0.122.0",
+   "flags": {
+    "--config": {
+     "from": "0.122.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.122.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "plugin add": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--marketplace": {
+     "from": "0.131.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    },
+    "--json": {
+     "from": "0.138.0"
+    }
+   },
+   "probed": true
+  },
+  "plugin list": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--marketplace": {
+     "from": "0.131.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    },
+    "--json": {
+     "from": "0.137.0"
+    },
+    "--available": {
+     "from": "0.137.0"
+    }
+   },
+   "probed": true
+  },
+  "plugin marketplace": {
+   "from": "0.122.0",
+   "flags": {
+    "--config": {
+     "from": "0.122.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.122.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "plugin marketplace add": {
+   "from": "0.122.0",
+   "flags": {
+    "--config": {
+     "from": "0.122.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--ref": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--sparse": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.122.0",
+     "short": "-h"
+    },
+    "--json": {
+     "from": "0.138.0"
+    }
+   },
+   "probed": true
+  },
+  "plugin marketplace list": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    },
+    "--json": {
+     "from": "0.138.0"
+    }
+   },
+   "probed": true
+  },
+  "plugin marketplace remove": {
+   "from": "0.122.0",
+   "flags": {
+    "--config": {
+     "from": "0.122.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.122.0",
+     "short": "-h"
+    },
+    "--json": {
+     "from": "0.138.0"
+    }
+   },
+   "probed": true
+  },
+  "plugin marketplace upgrade": {
+   "from": "0.122.0",
+   "flags": {
+    "--config": {
+     "from": "0.122.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.122.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.122.0",
+     "short": "-h"
+    },
+    "--json": {
+     "from": "0.138.0"
+    }
+   },
+   "probed": true
+  },
+  "plugin remove": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--marketplace": {
+     "from": "0.131.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    },
+    "--json": {
+     "from": "0.138.0"
+    }
+   },
+   "probed": true
+  },
+  "proto": {
+   "from": "0.2.0",
+   "flags": {
+    "--config": {
+     "from": "0.2.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.2.0",
+     "short": "-h"
+    }
+   },
+   "gone": "0.44.0"
+  },
+  "queue": {
+   "from": "0.149.0",
+   "flags": {
+    "--thread": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--message": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--remote": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--image": {
+     "from": "0.149.0",
+     "short": "-i",
+     "value": "required"
+    },
+    "--model": {
+     "from": "0.149.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--oss": {
+     "from": "0.149.0"
+    },
+    "--local-provider": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--profile": {
+     "from": "0.149.0",
+     "short": "-p",
+     "value": "required"
+    },
+    "--sandbox": {
+     "from": "0.149.0",
+     "short": "-s",
+     "value": "required"
+    },
+    "--approve-for-me": {
+     "from": "0.149.0"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.149.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.149.0"
+    },
+    "--cd": {
+     "from": "0.149.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--add-dir": {
+     "from": "0.149.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.149.0"
+    },
+    "--config": {
+     "from": "0.149.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.149.0",
+     "short": "-h"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--resume": {
+     "from": "0.166.0"
+    },
+    "--not-so-yolo": {
+     "hidden": true,
+     "from": "0.149.0"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.149.0"
+    }
+   },
+   "probed": true
+  },
+  "remote-control": {
+   "from": "0.130.0",
+   "flags": {
+    "--config": {
+     "from": "0.130.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.130.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.130.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.130.0",
+     "short": "-h"
+    },
+    "--json": {
+     "from": "0.133.0"
+    },
+    "--no-daemon": {
+     "from": "0.162.0"
+    }
+   },
+   "probed": true
+  },
+  "remote-control pair": {
+   "from": "0.143.0",
+   "flags": {
+    "--config": {
+     "from": "0.143.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--json": {
+     "from": "0.143.0"
+    },
+    "--enable": {
+     "from": "0.143.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.143.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.143.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "remote-control start": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    },
+    "--json": {
+     "from": "0.133.0"
+    }
+   },
+   "probed": true
+  },
+  "remote-control stop": {
+   "from": "0.131.0",
+   "flags": {
+    "--config": {
+     "from": "0.131.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.131.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.131.0",
+     "short": "-h"
+    },
+    "--json": {
+     "from": "0.133.0"
+    }
+   },
+   "probed": true
+  },
+  "resume": {
+   "from": "0.36.0",
+   "flags": {
+    "--last": {
+     "from": "0.36.0"
+    },
+    "--config": {
+     "from": "0.36.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--image": {
+     "from": "0.36.0",
+     "short": "-i",
+     "value": "required"
+    },
+    "--model": {
+     "from": "0.36.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--oss": {
+     "from": "0.36.0"
+    },
+    "--profile": {
+     "from": "0.36.0",
+     "short": "-p",
+     "value": "required"
+    },
+    "--sandbox": {
+     "from": "0.36.0",
+     "short": "-s",
+     "value": "required"
+    },
+    "--ask-for-approval": {
+     "from": "0.36.0",
+     "short": "-a",
+     "value": "required"
+    },
+    "--full-auto": {
+     "from": "0.36.0",
+     "gone": "0.128.0"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.36.0"
+    },
+    "--cd": {
+     "from": "0.36.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--search": {
+     "from": "0.36.0"
+    },
+    "--help": {
+     "from": "0.36.0",
+     "short": "-h"
+    },
+    "--version": {
+     "from": "0.36.0",
+     "short": "-V"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--add-dir": {
+     "from": "0.48.0",
+     "value": "required"
+    },
+    "--all": {
+     "from": "0.59.0"
+    },
+    "--local-provider": {
+     "from": "0.59.0",
+     "value": "required"
+    },
+    "--no-alt-screen": {
+     "from": "0.81.0"
+    },
+    "--remote": {
+     "from": "0.116.0",
+     "value": "required"
+    },
+    "--include-non-interactive": {
+     "from": "0.117.0"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.117.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.131.0"
+    },
+    "--profile-v2": {
+     "from": "0.131.0",
+     "value": "required",
+     "gone": "0.134.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.131.0"
+    },
+    "--approve-for-me": {
+     "from": "0.147.0"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--no-daemon": {
+     "from": "0.156.0"
+    },
+    "--cloud": {
+     "from": "0.174.0"
+    },
+    "--env": {
+     "from": "0.174.0",
+     "value": "required"
+    },
+    "--not-so-yolo": {
+     "hidden": true,
+     "from": "0.147.0"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.36.0"
+    }
+   },
+   "probed": true
+  },
+  "review": {
+   "from": "0.65.0",
+   "flags": {
+    "--config": {
+     "from": "0.65.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--uncommitted": {
+     "from": "0.65.0"
+    },
+    "--base": {
+     "from": "0.65.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.65.0",
+     "value": "required"
+    },
+    "--commit": {
+     "from": "0.65.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.65.0",
+     "value": "required"
+    },
+    "--title": {
+     "from": "0.65.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.65.0",
+     "short": "-h"
+    },
+    "--strict-config": {
+     "from": "0.131.0"
+    },
+    "--trust": {
+     "from": "0.169.0"
+    },
+    "--reasoning-summary": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--verbosity": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--effort": {
+     "from": "0.180.0",
+     "value": "required"
+    },
+    "--read-memories": {
+     "from": "0.180.0"
+    },
+    "--no-read-memories": {
+     "from": "0.180.0"
+    },
+    "--service-tier": {
+     "from": "0.180.0",
+     "value": "required"
+    }
+   },
+   "probed": true
+  },
+  "sandbox": {
+   "from": "0.45.0",
+   "flags": {
+    "--config": {
+     "from": "0.45.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.45.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--permissions-profile": {
+     "from": "0.134.0",
+     "short": "-P",
+     "value": "required"
+    },
+    "--profile": {
+     "from": "0.134.0",
+     "short": "-p",
+     "value": "required"
+    },
+    "--cd": {
+     "from": "0.134.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--include-managed-config": {
+     "from": "0.134.0"
+    },
+    "--sandbox-state-json": {
+     "from": "0.143.0",
+     "value": "required"
+    },
+    "--sandbox-state-readable-root": {
+     "from": "0.143.0",
+     "value": "required"
+    },
+    "--sandbox-state-disable-network": {
+     "from": "0.143.0"
+    },
+    "--permission-profile": {
+     "from": "0.143.0",
+     "short": "-P",
+     "value": "required"
+    },
+    "--transparent-tcp": {
+     "from": "0.171.0"
+    }
+   },
+   "aliases": {
+    "seatbelt": "macos",
+    "landlock": "linux"
+   },
+   "probed": true
+  },
+  "sandbox linux": {
+   "from": "0.45.0",
+   "flags": {
+    "--config": {
+     "from": "0.45.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--full-auto": {
+     "from": "0.45.0"
+    },
+    "--help": {
+     "from": "0.45.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--permissions-profile": {
+     "from": "0.128.0",
+     "value": "required"
+    },
+    "--cd": {
+     "from": "0.128.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--include-managed-config": {
+     "from": "0.128.0"
+    }
+   },
+   "gone": "0.134.0"
+  },
+  "sandbox macos": {
+   "from": "0.45.0",
+   "flags": {
+    "--config": {
+     "from": "0.45.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--full-auto": {
+     "from": "0.45.0"
+    },
+    "--help": {
+     "from": "0.45.0",
+     "short": "-h"
+    },
+    "--enable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.47.0",
+     "value": "required"
+    },
+    "--log-denials": {
+     "from": "0.58.0"
+    },
+    "--allow-unix-socket": {
+     "from": "0.121.0",
+     "value": "required"
+    },
+    "--permissions-profile": {
+     "from": "0.128.0",
+     "value": "required"
+    },
+    "--cd": {
+     "from": "0.128.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--include-managed-config": {
+     "from": "0.128.0"
+    }
+   },
+   "gone": "0.134.0"
+  },
+  "sandbox uninstall": {
+   "from": "0.162.0",
+   "flags": {
+    "--config": {
+     "from": "0.162.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.162.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.162.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.162.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  },
+  "sandbox windows": {
+   "from": "0.53.0",
+   "flags": {
+    "--config": {
+     "from": "0.53.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--full-auto": {
+     "from": "0.53.0"
+    },
+    "--enable": {
+     "from": "0.53.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.53.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.53.0",
+     "short": "-h"
+    },
+    "--permissions-profile": {
+     "from": "0.128.0",
+     "value": "required"
+    },
+    "--cd": {
+     "from": "0.128.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--include-managed-config": {
+     "from": "0.128.0"
+    }
+   },
+   "gone": "0.134.0"
+  },
+  "unarchive": {
+   "from": "0.136.0",
+   "flags": {
+    "--remote": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--remote-auth-token-env": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--image": {
+     "from": "0.136.0",
+     "short": "-i",
+     "value": "required"
+    },
+    "--model": {
+     "from": "0.136.0",
+     "short": "-m",
+     "value": "required"
+    },
+    "--oss": {
+     "from": "0.136.0"
+    },
+    "--local-provider": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--profile": {
+     "from": "0.136.0",
+     "short": "-p",
+     "value": "required"
+    },
+    "--sandbox": {
+     "from": "0.136.0",
+     "short": "-s",
+     "value": "required"
+    },
+    "--dangerously-bypass-approvals-and-sandbox": {
+     "from": "0.136.0"
+    },
+    "--dangerously-bypass-hook-trust": {
+     "from": "0.136.0"
+    },
+    "--cd": {
+     "from": "0.136.0",
+     "short": "-C",
+     "value": "required"
+    },
+    "--add-dir": {
+     "from": "0.136.0",
+     "value": "required"
+    },
+    "--strict-config": {
+     "from": "0.136.0"
+    },
+    "--config": {
+     "from": "0.136.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.136.0",
+     "short": "-h"
+    },
+    "--approve-for-me": {
+     "from": "0.147.0"
+    },
+    "--worktree": {
+     "from": "0.154.0"
+    },
+    "--yolo": {
+     "hidden": true,
+     "from": "0.136.0"
+    },
+    "--not-so-yolo": {
+     "hidden": true,
+     "from": "0.147.0"
+    }
+   },
+   "probed": true
+  },
+  "update": {
+   "from": "0.128.0",
+   "flags": {
+    "--config": {
+     "from": "0.128.0",
+     "short": "-c",
+     "value": "required"
+    },
+    "--enable": {
+     "from": "0.128.0",
+     "value": "required"
+    },
+    "--disable": {
+     "from": "0.128.0",
+     "value": "required"
+    },
+    "--help": {
+     "from": "0.128.0",
+     "short": "-h"
+    }
+   },
+   "probed": true
+  }
+ }
+}
